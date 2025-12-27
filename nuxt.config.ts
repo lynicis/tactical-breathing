@@ -2,7 +2,10 @@
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
-    '@nuxt/ui'
+    '@nuxt/ui',
+    '@nuxtjs/seo',
+    '@nuxtjs/sitemap',
+    '@nuxtjs/robots'
   ],
 
   devtools: {
@@ -10,6 +13,11 @@ export default defineNuxtConfig({
   },
 
   css: ['~/assets/css/main.css'],
+
+  site: {
+    url: 'https://relax.lynicis.dev',
+    name: 'Tactical Breathing'
+  },
 
   routeRules: {
     '/': { prerender: true }
@@ -24,5 +32,14 @@ export default defineNuxtConfig({
         braceStyle: '1tbs'
       }
     }
+  },
+
+  robots: {
+    allow: '/',
+    sitemap: 'https://relax.lynicis.dev/sitemap.xml'
+  },
+
+  sitemap: {
+    strictNuxtContentPaths: true
   }
 })
